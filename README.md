@@ -1,64 +1,249 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# AstroVerse 
+
+**AstroVerse** adalah aplikasi edukasi berbasis web untuk membantu pengguna mengenal tata surya melalui informasi planet, kuis interaktif, dan konten video edukasi.
+
+Project ini dikembangkan menggunakan **Laravel** dengan tampilan berbasis Blade dan Tailwind CSS.
+
+---
+
+##  Fitur Utama
+
+### 1. Autentikasi Pengguna
+- Registrasi akun.
+- Login dan logout.
+- Halaman profil pengguna.
+
+### 2. Eksplorasi Tata Surya
+- Menampilkan daftar planet.
+- Menampilkan halaman detail setiap planet.
+- Menyediakan informasi seperti deskripsi, jenis planet, diameter, jarak dari Matahari, periode orbit, periode rotasi, suhu, dan jumlah satelit sesuai data yang tersedia.
+
+### 3. Kuis Interaktif
+- Tersedia 3 tingkat kuis.
+- Tingkat 1 terdiri dari 10 soal.
+- Tingkat 2 terdiri dari 15 soal.
+- Tingkat 3 terdiri dari 20 soal dan dilengkapi timer 30 detik per soal.
+- Urutan soal diacak saat kuis dimainkan.
+- Pengguna memperoleh poin dan penambahan skor ketika menjawab dengan benar.
+
+### 4. Gamifikasi
+- Sistem poin pengguna.
+- Sistem level pengguna.
+- Pencatatan jumlah jawaban kuis yang benar.
+
+### 5. Video Edukasi
+- Halaman video bertema tata surya dan luar angkasa.
+- Konten video dikelompokkan berdasarkan kategori, seperti planet, bulan, edukasi, dan luar angkasa.
+
+---
+
+##  Dokumentasi Aplikasi
+
+Berikut dokumentasi tampilan AstroVerse. Screenshot disimpan pada folder `document/screenshot/` di repository.
+
+### Beranda
+![Tampilan Beranda AstroVerse](document/screenshot/beranda.png)
+
+### Jelajah Planet
+![Halaman Jelajah Planet](document/screenshot/jelajah%20planet.png)
+
+### Kuis
+![Halaman Kuis](document/screenshot/kuis.png)
+
+### Reels / Video Edukasi
+![Halaman Reels](document/screenshot/reels.png)
+
+---
+
+##  Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| PHP | Bahasa pemrograman backend |
+| Laravel 9 | Framework backend |
+| MySQL | Database |
+| Blade | Template halaman |
+| Tailwind CSS | Styling antarmuka |
+| JavaScript | Interaksi pada halaman |
+| Alpine.js | Interaksi antarmuka |
+| Laravel Mix | Pengelolaan aset frontend |
+
+---
+
+## Struktur Project
+
+```text
+AstroVerse/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+│   ├── images/
+│   └── media/
+├── resources/
+│   ├── views/
+│   ├── css/
+│   └── js/
+├── routes/
+│   └── web.php
+├── docs/
+│   └── screenshots/
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+└── README.md
+```
+
+---
+
+## ⚙️ Instalasi dan Menjalankan Project
+
+### Persyaratan
+
+Pastikan perangkat sudah memiliki:
+- PHP 8.0 atau versi yang kompatibel dengan project.
+- Composer.
+- MySQL atau MariaDB.
+- Node.js dan npm.
+- Web server lokal, misalnya XAMPP.
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/USERNAME/REPOSITORY.git
+```
+
+Masuk ke folder project:
+
+```bash
+cd AstroVerse
+```
+
+### 2. Install Dependency Backend
+
+```bash
+composer install
+```
+
+### 3. Install Dependency Frontend
+
+```bash
+npm install
+```
+
+### 4. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`.
+
+Windows CMD:
+
+```cmd
+copy .env.example .env
+```
+
+Linux/macOS:
+
+```bash
+cp .env.example .env
+```
+
+### 5. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Buat Database
+
+Buat database baru melalui phpMyAdmin atau MySQL, kemudian sesuaikan konfigurasi database pada file `.env`.
+
+Contoh:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=astroverse
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan nama database, username, dan password dengan konfigurasi lokal.
+
+### 7. Jalankan Migration
+
+```bash
+php artisan migrate
+```
+
+### 8. Build Aset Frontend
+
+Untuk mode pengembangan:
+
+```bash
+npm run development
+```
+
+Atau untuk build produksi:
+
+```bash
+npm run production
+```
+
+### 9. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka alamat berikut di browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+##  Database
+
+Project menggunakan MySQL sebagai sistem manajemen basis data.
+
+Migration yang ditemukan pada project mencakup tabel:
+- `users`
+- `planets`
+- `quizzes`
+- `videos`
+- `password_resets`
+- `failed_jobs`
+- `personal_access_tokens`
+
+Tabel pengguna juga memiliki atribut pendukung gamifikasi, yaitu `points`, `level`, dan `quiz_score`.
+
+---
+
+---
+
+##  Pengembangan Selanjutnya
+
+Beberapa hal yang dapat dikembangkan lebih lanjut:
+- Menyempurnakan pengalaman pengguna pada perangkat mobile.
+- Menambahkan variasi soal dan materi edukasi.
+- Mengembangkan statistik perkembangan belajar pengguna.
+
+---
+
+##  Developer
+
+**AstroVerse**  
+Project edukasi tata surya berbasis web.
+
+---
 
 <p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  Made with curiosity about the universe 
 </p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
